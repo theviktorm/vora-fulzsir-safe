@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VORA fülöblítő — langyos víz, négy fokozat</title>
+  <meta name="description" content="Elektromos fülöblítő készlet otthonra. Langyos víz, Gyenge, Normál, Erős és Pulzáló fokozat, puha fej. Nem gyógyszer. 90 napos vásárlási garancia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --paper:#f4f1ea; --foam:#f7f6f2; --ink:#1c2430; --soft:#3d4a58; --muted:#6d7580; --line:#ddd6cc; --sea:#2c4a5e; --deep:#1b3142; --mist:#e7eef3; --brass:#8c6d3f; --brass-soft:#e7d7b8; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Outfit, system-ui, sans-serif; line-height: 1.55; }
+    img { max-width: 100%; display: block; }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 500; line-height: 1.12; margin: 0; }
+    h1 { font-size: clamp(40px, 6vw, 64px); }
+    h2 { font-size: clamp(32px, 4vw, 48px); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .bar { background: var(--sea); color: var(--foam); text-align: center; font-size: 14px; padding: 8px 12px; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(244,241,234,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+    .logo { font-family: Fraunces, Georgia, serif; font-size: 28px; color: var(--sea); text-decoration: none; }
+    nav.desk a { color: var(--soft); text-decoration: none; margin-left: 22px; font-size: 14px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border: 0; border-radius: 999px; background: var(--sea); color: var(--foam); padding: 10px 22px; text-decoration: none; font-weight: 600; }
+    .btn.brass { background: var(--brass); color: var(--deep); }
+    .btn.ghost { background: transparent; color: var(--sea); border: 1px solid var(--sea); }
+    .kicker { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--brass); font-weight: 600; }
+    .sea { color: var(--sea); }
+    .lead { font-size: 18px; color: var(--soft); max-width: 38rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+    .chip { border: 1px solid var(--line); background: var(--foam); border-radius: 999px; padding: 8px 12px; font-size: 14px; }
+    .photo { border-radius: 24px; width: 100%; object-fit: contain; background: var(--mist); }
+    section { padding: 64px 0; }
+    .foam { background: var(--foam); }
+    .mist { background: var(--mist); }
+    .sea-bg { background: var(--sea); color: var(--foam); }
+    .grid-2, .grid-3, .hero { display: grid; gap: 24px; }
+    .card { background: var(--foam); border: 1px solid var(--line); border-radius: 24px; padding: 22px; }
+    .n { color: var(--brass); font-family: Fraunces, Georgia, serif; font-size: 24px; }
+    .pack { text-align: left; width: 100%; color: inherit; }
+    .pack.on { outline: 2px solid var(--brass); }
+    .price { font-family: Fraunces, Georgia, serif; font-size: 32px; margin: 12px 0 0; }
+    .compare { color: var(--muted); text-decoration: line-through; font-size: 14px; }
+    .badge { background: var(--brass-soft); color: var(--deep); border-radius: 999px; font-size: 12px; padding: 4px 8px; }
+    details { border-top: 1px solid var(--line); padding: 16px 0; }
+    summary { cursor: pointer; font-family: Fraunces, Georgia, serif; font-size: 22px; color: var(--sea); }
+    .sticky { position: fixed; left: 0; right: 0; bottom: 0; background: var(--paper); border-top: 1px solid var(--line); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    dialog { margin: auto; border: 0; border-radius: 24px; padding: 0; width: min(520px, calc(100% - 2rem)); }
+    dialog::backdrop { background: rgba(27,49,66,.5); }
+    .sheet { padding: 22px; }
+    .muted { color: var(--muted); }
+    .soft { color: var(--soft); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; border-top: 1px solid var(--line); margin-top: 28px; padding-top: 18px; }
+    .stats strong { font-family: Fraunces, Georgia, serif; font-size: 28px; color: var(--sea); display: block; }
+    footer { background: var(--deep); color: var(--mist); padding: 48px 0; font-size: 14px; }
+    footer a { color: var(--mist); }
+    ul.box { margin: 16px 0 0; padding: 0; list-style: none; }
+    ul.box li { padding: 6px 0 6px 16px; position: relative; }
+    ul.box li:before { content: ""; position: absolute; left: 0; top: 14px; width: 6px; height: 6px; border-radius: 99px; background: var(--brass); }
+    @media (min-width: 800px) {
+      .hero, .grid-2 { grid-template-columns: 1.05fr .95fr; align-items: center; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      nav.desk { display: block; }
+      .sticky { display: none; }
+    }
+    @media (max-width: 799px) { nav.desk { display: none; } body { padding-bottom: 76px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="bar">1 készlet 19 900 Ft · 2 készlet 26 900 Ft · 90 nap · nem gyógyszer</div>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top">VORA</a>
+      <nav class="desk">
+        <a href="#oblit">Az öblítés</a>
+        <a href="#lepesek">Lépések</a>
+        <a href="#csomag">Csomag</a>
+        <a href="#kerdesek">Kérdések</a>
+      </nav>
+      <button class="btn" type="button" onclick="openSheet('two')">Csomagot választok</button>
+    </div>
+  </header>
+  <main id="top">
+    <section class="wrap hero">
+      <div>
+        <p class="kicker sea">Elektromos fülzsír eltávolító készlet</p>
+        <h1 class="sea">Langyos víz. <span style="display:block;color:var(--brass)">Puha fej.</span></h1>
+        <p class="lead">A tartályba langyos vizet töltesz, körülbelül testhőmérsékletűt. Négy fokozat: Gyenge, Normál, Erős, Pulzáló. A puha fej a hallójárat szájánál ül, nem tolod beljebb. Ami kijön, a gyűjtőben marad.</p>
+        <div class="chips">
+          <span class="chip">19 900 Ft az 1 készlet</span>
+          <span class="chip">Négy fokozat</span>
+          <span class="chip">IPX7</span>
+          <span class="chip">USB</span>
+          <span class="chip">Nem gyógyszer</span>
+        </div>
+        <button class="btn brass" type="button" onclick="openSheet('two')">2 készlet, 26 900 Ft</button>
+        <div class="stats">
+          <div><strong>4</strong><span class="muted">fokozat</span></div>
+          <div><strong>90 nap</strong><span class="muted">garancia</span></div>
+          <div><strong>1–2 nap</strong><span class="muted">szállítás</span></div>
+        </div>
+      </div>
+      <img class="photo" alt="Fekete VORA fülöblítő a dobozával, három puha fejjel és USB kábellel" src="https://cdn.shopify.com/s/files/1/1075/6105/8638/files/ChatGPTImage2026.szept.8.08_15_46.png?v=1788848164" />
+    </section>
+
+    <section id="oblit">
+      <div class="wrap">
+        <p class="kicker">Az öblítés, nem egy ígéret</p>
+        <h2 class="sea">Nem a fiókban keresgél. Egy rövid öblítés.</h2>
+        <p class="lead">Langyos víz, egy fokozat, a puha fej a szájánál. Van eleje, közepe, és vége. Aztán el van téve.</p>
+        <div class="grid-3" style="margin-top:28px">
+          <article class="card"><p class="n">01</p><h3 class="sea">A víz langyos.</h3><p class="soft">Körülbelül 37 fok. Nem a csap hideg vége, és nem forró. Ennyi az előkészület.</p></article>
+          <article class="card"><p class="n">02</p><h3 class="sea">Normál az első alkalom.</h3><p class="soft">Gyenge, ha finomabban kéred. Erős vagy Pulzáló, ha már ismered a készüléket.</p></article>
+          <article class="card"><p class="n">03</p><h3 class="sea">Tizenöt másodperc.</h3><p class="soft">Aztán leveszed. Ami kijött, a gyűjtőben van. A fejet átöblíted, és megszárítod.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="foam">
+      <div class="wrap">
+        <p class="kicker">A készülék</p>
+        <h2 class="sea">Mit csinál, amíg a kezedben van</h2>
+        <div class="grid-2" style="margin-top:24px">
+          <article class="card"><p class="n">1</p><h3 class="sea">Langyos víz</h3><p class="soft">Kb. 37 °C. A tartályba, nem a fülbe öntve először.</p></article>
+          <article class="card"><p class="n">2</p><h3 class="sea">Normál fokozat</h3><p class="soft">Az első alkalomra ez van a készüléken. Gyenge, Erős, Pulzáló később.</p></article>
+          <article class="card"><p class="n">3</p><h3 class="sea">Puha fej a szájánál</h3><p class="soft">A hallójárat bejáratánál ül. Nem egy pálcika, amit beljebb tolsz.</p></article>
+          <article class="card"><p class="n">4</p><h3 class="sea">Gyűjtő, aztán vége</h3><p class="soft">Ami kijön, abban marad. Kikapcsolod, kiöntöd, megszárítod.</p></article>
+        </div>
+        <p class="soft">Ha fáj a füled, a dobhártyád nem ép, vagy fülműtéted volt, ezt ne használd. Előbb orvos. Ha a víz kellemetlen, abbahagyod. Nem gyógyszer, és nem helyettesít orvosi ellátást.</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <p class="kicker">Ami helyette szokott ott lenni</p>
+      <h2 class="sea">Pálcika, fecskendő, vagy négy fokozat.</h2>
+      <div class="grid-3" style="margin-top:24px">
+        <article class="card"><h3 class="sea">Pálcika</h3><p class="soft">A hallójáratban keresgél. Könnyen beljebb tolja, ami ott van.</p></article>
+        <article class="card"><h3 class="sea">Kézi fecskendő</h3><p class="soft">Te nyomod a vizet. A fokozat a kezedtől függ.</p></article>
+        <article class="card"><h3 class="sea">VORA</h3><p class="soft">Négy állítható mód. A puha fej a szájánál marad. Ami kijön, a gyűjtőbe kerül.</p></article>
+      </div>
+    </section>
+
+    <section id="lepesek" class="mist">
+      <div class="wrap">
+        <p class="kicker sea">Négy lépés</p>
+        <h2 class="sea">Négy lépés. Ugyanaz a fürdő. Másik mozdulat.</h2>
+        <img class="photo" style="margin-top:24px;background:var(--foam)" alt="Négy ábra: langyos víz a tartályba, fokozat választása, a fej illesztése, pulzáló mód" src="https://cdn.shopify.com/s/files/1/1075/6105/8638/files/ezgif-77a7c9380f144884.webp?v=1788845820" />
+        <div class="grid-2" style="margin-top:24px">
+          <article class="card"><p class="n">01</p><h3 class="sea">Töltsd fel a tartályt.</h3><p class="soft">Langyos víz, körülbelül 37 °C. Se hideg, se forró.</p></article>
+          <article class="card"><p class="n">02</p><h3 class="sea">Zárd le, és válassz fokozatot.</h3><p class="soft">Az első alkalommal Normál. Gyenge, Erős és Pulzáló is ott van a gombon.</p></article>
+          <article class="card"><p class="n">03</p><h3 class="sea">Illeszd a puha fejet.</h3><p class="soft">A hallójárat szájához, a megfelelő illeszkedésig. Nem kell belenyomni.</p></article>
+          <article class="card"><p class="n">04</p><h3 class="sea">Indítsd, aztán zárd le.</h3><p class="soft">Körülbelül tizenöt másodperc. Utána a fejet átöblíted, és megszárítod.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap grid-2">
+      <img class="photo" alt="Két fekete VORA fülöblítő készlet, fejekkel és USB kábellel" src="https://cdn.shopify.com/s/files/1/1075/6105/8638/files/Gemini_Generated_Image_f1mfv9f1mfv9f1mf.png?v=1792585619" />
+      <div>
+        <p class="kicker">Ami a dobozban van</p>
+        <h2 class="sea">Egy készülék. Nincs patron.</h2>
+        <p class="soft">Feltöltöd, fokozatot választasz, a puha fejet a szájához illeszted. A kábel USB. Utána vezeték nélkül megy. A ház a doboz szerint IPX7.</p>
+        <ul class="box soft">
+          <li>Elektromos fülöblítő</li>
+          <li>3 puha, cserélhető fej</li>
+          <li>USB töltőkábel</li>
+          <li>Magyar használati útmutató</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="csomag" class="sea-bg">
+      <div class="wrap">
+        <p class="kicker" style="color:var(--brass-soft)">A csomag</p>
+        <h2>Két készlet. Mindkettő a boltban zárul.</h2>
+        <p>Egy készlet 19 900 Ft, a korábbi 31 800 Ft helyett. Két készlet együtt 26 900 Ft. A rendelést nem ezen a lapon adod le.</p>
+        <div class="grid-2" id="packs" style="margin-top:24px"></div>
+        <p>FOXPOST 1 290 Ft · GLS 1 490 Ft · MPL 1 490 Ft · utánvét +690 Ft. 90 napos pénzvisszafizetés a termék árára. Nem gyógyszer. Felnőtteknek.</p>
+      </div>
+    </section>
+
+    <section class="wrap grid-2">
+      <div>
+        <p class="kicker">Kinek való</p>
+        <h2 class="sea">Egy öblítés, nem egy program.</h2>
+        <p class="soft">Annak, aki otthon, langyos vízzel akar öblíteni, és nem pálcikával keresgél a hallójáratban. Aki elolvassa, milyen vizet szabad beletenni, és aszerint csinálja.</p>
+      </div>
+      <article class="card">
+        <h3 class="sea">Kinek nem</h3>
+        <p class="soft">Aki gyógyszert keres. Aki ettől a laptól orvosi eszközt vár. Ha fáj a füled, a dobhártyád nem ép, vagy fülműtéted volt, előbb orvos. Csecsemőknek ez a lap nem szól.</p>
+      </article>
+    </section>
+
+    <section id="kerdesek" class="foam">
+      <div class="wrap" style="max-width:760px">
+        <h2 class="sea">Gyakran ismételt kérdések</h2>
+        <details open><summary>Mit csinál a készülék?</summary><p>Langyos vizet keringet a hallójárat szájánál, négy fokozatban. Ami az öblítéssel kijön, a gyűjtőben marad. Otthoni fülöblítés, nem egy ígéret.</p></details>
+        <details><summary>Milyen vizet tegyek bele?</summary><p>Langyosat, körülbelül 37 °C. Se hideg, se forró. Sóoldatot ez a készülék nem kér.</p></details>
+        <details><summary>Fáj?</summary><p>Szokatlan lehet. Nem arra való, hogy fájjon. Ha kellemetlen, abbahagyod.</p></details>
+        <details><summary>Milyen gyakran?</summary><p>A használati útmutató heti egy-két alkalmat ír. Nem mindennapos program.</p></details>
+        <details><summary>Melyik fokozattal kezdjem?</summary><p>Normál. Gyenge, ha finomabban kéred. Erős és Pulzáló, ha már ismered.</p></details>
+        <details><summary>Használhatja gyerek?</summary><p>Ez a lap felnőtteknek szól. Gyermeknél csak felügyelettel, és ha bizonytalan vagy, előbb kérdezd meg az orvost.</p></details>
+        <details><summary>Mi van, ha nem az enyém?</summary><p>90 napod van. A termék árát a bolt feltételei szerint visszakérheted. Ez vásárlási garancia, nem egészségügyi ígéret.</p></details>
+        <details><summary>Mennyibe kerül a szállítás?</summary><p>FOXPOST 1 290 Ft, GLS és MPL 1 490 Ft. Utánvét +690 Ft. Kézbesítés jellemzően 1–2 munkanap.</p></details>
+      </div>
+    </section>
+
+    <section class="wrap" style="text-align:center">
+      <h2 class="sea">A következő alkalomra legyen langyos vized, ne egy pálcika a fiókban.</h2>
+      <p class="lead" style="margin:16px auto">Négy fokozat, puha fej, gyűjtő. 90 nap. Ha nem a te mozdulatod, a termék árát a bolt feltételei szerint visszakérheted.</p>
+      <button class="btn brass" type="button" onclick="openSheet('two')">A 2 készletet kérem, 26 900 Ft</button>
+      <p class="muted">VORA · elektromos fülzsír eltávolító készlet<br>Nem gyógyszer. Az élmény egyéni. Magyar kiszállítás.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap grid-2">
+      <div>
+        <strong>Vora Magyarország Kft.</strong><br>
+        1117 Budapest, Dombóvári út 28<br>
+        Cégjegyzékszám: 13-09-171425 · Adószám: 35219811-2-13<br>
+        <a href="mailto:info@voramagyarorszag.com">info@voramagyarorszag.com</a>
+      </div>
+      <div>
+        Nem gyógyszer, és nem orvosi eszközként mutatjuk be. Nem helyettesít orvosi vizsgálatot. A 90 nap a vételárra szól.
+        <p>
+          <a href="https://voramagyarorszag.com/products/elektromos-fulzsir-eltavolito-keszlet">A termék a boltban</a> ·
+          <a href="https://github.com/theviktorm/vora-orrtisztito-safe">Orröblítő lap</a> ·
+          <a href="https://voramagyarorszag.com/policies/privacy-policy">Adatvédelem</a> ·
+          <a href="https://voramagyarorszag.com/policies/terms-of-service">ÁSZF</a> ·
+          <a href="https://voramagyarorszag.com/policies/refund-policy">Visszatérítés</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky">
+    <strong id="stickyLabel">2 készlet · 26 900 Ft</strong>
+    <button class="btn" type="button" onclick="openSheet(selected)">Ezt kérem</button>
+  </div>
+
+  <dialog id="sheet">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:start">
+        <div>
+          <p class="kicker">Rendelés a boltban</p>
+          <h2 class="sea" id="sheetTitle">2 készlet</h2>
+          <p id="sheetMeta"></p>
+        </div>
+        <button class="btn ghost" type="button" onclick="document.getElementById('sheet').close()">Bezár</button>
+      </div>
+      <p class="muted">Ez a lap nem tárol adatot, és nem ad le rendelést. A gomb a VORA bolt kosarába visz.</p>
+      <a class="btn" id="cart" style="width:100%;margin-top:12px" href="https://voramagyarorszag.com/cart/61303691673934:1">Tovább a kosárba</a>
+    </div>
+  </dialog>
+
+  <script>
+    const PACKS = {
+      one: { name: "1 készlet", price: "19 900 Ft", compare: "31 800 Ft", cart: "https://voramagyarorszag.com/cart/61303691641166:1", blurb: "Egy fülöblítő a fürdőbe. Langyos víz, négy fokozat, puha fejek." },
+      two: { name: "2 készlet", price: "26 900 Ft", compare: "63 600 Ft", cart: "https://voramagyarorszag.com/cart/61303691673934:1", blurb: "Két készülék. Egy otthon, egy ami utazik.", featured: true }
+    };
+    let selected = "two";
+    function render() {
+      document.getElementById("packs").innerHTML = Object.entries(PACKS).map(([id, p]) =>
+        `<button type="button" class="card pack ${id===selected?"on":""}" onclick="openSheet('${id}')">
+          <div style="display:flex;justify-content:space-between"><strong style="font-family:Fraunces,serif;font-size:32px">${p.name}</strong>${p.featured?'<span class="badge">Ajánlott</span>':''}</div>
+          <p>${p.blurb}</p>
+          <p class="price">${p.price}<br><span class="compare">${p.compare}</span></p>
+        </button>`).join("");
+    }
+    function openSheet(id) {
+      selected = id;
+      const p = PACKS[id];
+      document.getElementById("sheetTitle").textContent = p.name;
+      document.getElementById("sheetMeta").innerHTML = p.price + ' <span class="compare">' + p.compare + "</span>";
+      document.getElementById("cart").href = p.cart;
+      document.getElementById("stickyLabel").textContent = p.name + " · " + p.price;
+      render();
+      document.getElementById("sheet").showModal();
+    }
+    render();
+  </script>
+</body>
+</html>
